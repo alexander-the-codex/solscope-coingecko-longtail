@@ -1,11 +1,12 @@
 {
   "version": "SolScope Launch Replay | synthetic review candidate, privacy panel corrected",
   "sha256": {
-    "index.html": "5b72e98e0e1fdbc66a3ed575e15814abb7eed39a65ea1585b2061f34e2b259f9",
-    "styles.css": "8c1912907d54d37e74ff7428147e50a8995fd1919c55a96937ef2f0d06b75455",
+    "index.html": "d91e8a95132863b326e783dbb0d9d206608d9ae7b3f09fed6198cb20ca71956f",
+    "visitor-terms.html": "bf30b4d449fb5e11c499e189eb2a0d380bee877766c1588d0160f7ba76d312f5",
+    "styles.css": "cd46f83d2271add3e793031004a878f08a71d57899f9306a10795d473c28cef9",
     "nojs.css": "7c61a7a33cf1ae6c3aafaca0c65392aec5f4fb29ec31a4893a62b4a1a50a3781",
     "app.js": "5445dae5f89283823d206c35e2cd83b798eae580c972bd3bcfa3e7c02ebbddf2",
-    "src/start.js": "f57f2fe01bb41f3d700d5e2805b57d03f0705e2db97cc41b1ee7ab52a8575a97",
+    "src/start.js": "2271aefc0263d45ac140e4d2376cc2402f43ceaae363d745476ceaa8b5d0ba9f",
     "src/library.js": "451eccea9f362279e513e4ae1b8e5d711e29b65c0bcd6e6b9ed18ac40e732780",
     "src/provider.js": "e61fa90ab3889e6449bdae7f832ede457df0da6770f3a6fe934c28be3fb3e5df",
     "src/replay-core.js": "7353403a36ad7fafc689177c0166bfb025d7ec8e935f53027a11b2011e137dca",

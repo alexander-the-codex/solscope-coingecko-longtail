@@ -757,3 +757,11 @@ summary:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-r
 
 /* Leave breathing room inside the replay heading focus ring. */
 .share-received #recipient-heading{ padding:.3em .4em; }
+
+/* Visitor controls and notice */
+#visitor-gate,.visitor-notice{max-width:58rem;margin:clamp(12px,3vw,36px) auto;padding:clamp(16px,3.2vw,32px);width:calc(100% - 24px);box-sizing:border-box}
+#visitor-gate p,.visitor-notice p{margin:.55rem 0;max-width:72ch}
+#visitor-gate h1,.visitor-notice h1{line-height:1.15;margin:.5rem 0 .75rem}
+#visitor-gate .desk-actions{margin-top:1rem}
+#visitor-gate a:not(.btn),.visitor-notice a,footer a[href="visitor-terms.html"]{color:#79efce;text-decoration:underline;text-underline-offset:3px}
+.visitor-notice a{overflow-wrap:anywhere}
