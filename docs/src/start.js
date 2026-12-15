@@ -1,4 +1,5 @@
 // Browser-only entry point; separate from reusable rendering and replay logic.
+function startSolScope(){
 try {localStorage.removeItem('CG_DEMO_KEY');} catch (_) {}
 setInterval(()=>{for(const key of viewCache.keys())readCache(key);},60_000);
 const clearLocal=document.getElementById('clear-local');
@@ -41,3 +42,31 @@ if (!openShared()) {
 }
 
 document.documentElement.dataset.solscopeReady='true';
+
+}
+
+const legalGate=document.getElementById('visitor-gate');
+const liveApp=document.getElementById('live-app');
+const TERMS_VERSION='solscope:visitor-agreement:2026-12';
+function enterLive(){
+  legalGate.hidden=true;
+  liveApp.hidden=false;
+  startSolScope();
+}
+function acceptedHere(){
+  try{return sessionStorage.getItem(TERMS_VERSION)==='accepted';}catch(_){return false;}
+}
+document.getElementById('leave-live').addEventListener('click',()=>{
+  try{sessionStorage.removeItem(TERMS_VERSION);}catch(_){}
+  location.reload();
+});
+const agreeLive=document.getElementById('agree-live');
+if(acceptedHere()) enterLive();
+else agreeLive.addEventListener('click',()=>{
+  try{sessionStorage.setItem(TERMS_VERSION,'accepted');}catch(_){}
+  enterLive();
+  if(!location.hash)document.getElementById('main-title')?.focus();
+},{once:true});
+
+agreeLive.disabled=false;
+document.documentElement.dataset.visitorGateReady='true';
