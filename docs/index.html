@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.geckoterminal.com https://api.coingecko.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b1115'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%2353e3b4'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%2391cef6'/%3E%3C/svg%3E">
+  <title>SolScope - Solana Token-Launch Landscape Snapshot</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-title">Skip to analysis</a>
+  <noscript><link rel="stylesheet" href="nojs.css"><p class="noscript-note">Live comparisons require JavaScript. You can <a href="evidence/synthetic.html">open the standalone synthetic replay</a> without it.</p></noscript>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <span class="brand-mark">▮▮</span>
+      <span class="brand-name">solscope<span class="cursor">_</span></span>
+    </div>
+    <nav class="site-nav" aria-label="Main destinations"><a href="?replay=recorded">Synthetic replay</a><a href="./#pool-input">Compare</a><a href="./#stat-cards">Market</a></nav>
+    <div class="header-stats" hidden>
+      <div class="sol-price mono" id="sol-price">SOL --</div>
+      <div class="refresh" id="refresh-note">refreshing...</div>
+    </div>
+  </div>
+</header>
+
+
+
+<main>
+  <section class="panel console pool-checker">
+    <div class="panel-head"><span class="panel-num">00</span><h1 tabindex="-1" id="main-title">Leader or spike? Compare two Solana launches</h1></div>
+    <p class="panel-sub">Did the pool ahead at minute 15 keep the lead? Compare the first complete hour of two Solana pools when both have enough historical data.</p>
+    <h2 class="compare-own" id="compare-heading">Compare your own pools</h2>
+    <p class="address-help" id="address-help">Search by name in the trending snapshot, or paste a GeckoTerminal Solana pool link or pool address. Pool A alone opens one pool. <a href="https://www.geckoterminal.com/solana/pools" target="_blank" rel="noopener noreferrer">Browse Solana pools on GeckoTerminal</a>, then paste the pool link or address. <span id="name-scope"></span></p>
+    <div class="check-row">
+      <span class="prompt">❯</span>
+      <div class="addr-field"><span class="addr-badge">A</span><input id="pool-input" list="trending-names" class="mono" type="text" aria-label="Pool A (name, link or address)" aria-describedby="address-help pool-input-error" placeholder="name, link or address" spellcheck="false" autocomplete="off"></div>
+      <div class="addr-field"><span class="addr-badge">B <small>optional</small></span><input id="pool-input-b" list="trending-names" class="mono" type="text" aria-label="Pool B (name, link or address; optional)" aria-describedby="address-help pool-input-b-error" placeholder="name, link or address" spellcheck="false" autocomplete="off"></div>
+      <button id="paste-btn" class="btn ghost" type="button" title="Paste from clipboard into the first empty field">paste</button>
+      <button id="pool-btn" class="btn primary" type="button">Compare first hour</button>
+    </div>
+    <div class="home-replay-action"><a id="example-recipient-full" class="btn ghost" href="evidence/synthetic.html">Open synthetic replay</a></div>
+    <datalist id="trending-names"></datalist>
+    <div class="input-errors"><p id="pool-input-error" role="status" hidden></p><p id="pool-input-b-error" role="status" hidden></p></div>
+    <div id="pool-name-choices" class="pool-chooser" hidden></div>
+    <p class="quiet-benefits">No ads. No sign-up. No app prompts.</p>
+    <p id="provider-pause-note" hidden></p><div id="pool-feedback" role="status" aria-live="polite"></div>
+    <a id="pool-jump" class="btn ghost jump-result" href="#pool-result" hidden>Skip to comparison result</a>
+    <div id="pool-result" tabindex="-1"></div>
+    <details class="compare-extras"><summary>Browse pools and saved comparisons</summary>    
+    <div class="check-examples" id="pool-examples" role="status">Loading trending suggestions. You can enter pool addresses now.</div><p id="pool-pick-feedback" class="pick-feedback" role="status"></p>
+    <div class="check-examples"><button type="button" id="cmp-top2" class="top2" aria-describedby="pool-examples" disabled>⚖ compare the top 2 trending pools</button> <button type="button" id="retry-trending" class="btn ghost js-only">Refresh live data</button></div>
+    <section class="saved-pairs" id="saved-pairs" aria-label="Saved comparisons" hidden></section>
+    <details class="return-desk" id="launch-desk">
+      <summary>Launch desk <span>Find the next pool to compare</span></summary>
+      <p id="desk-reference">No reference pool pinned.</p>
+      <div class="desk-actions"><button class="btn ghost" type="button" id="pin-reference">Pin Pool A as reference</button><button class="btn ghost" type="button" id="desk-load">Find trending candidates</button></div>
+      <p class="desk-status" id="desk-status" role="status"></p>
+      <div id="desk-results"></div>
+    </details>
+    </details>
+    <section class="example-start full-example" aria-label="Synthetic replay">
+      <p class="finding-label">SYNTHETIC REPLAY · FICTIONAL NUMBERS</p>
+      <p class="finding-lead">Does the early leader stay ahead?</p>
+      <p>Open the example to follow two fictional pools through their first hour. Results in Compare and Market are separate and use live provider data.</p>
+    </section>
+  </section>
+
+  <details class="panel local-data"><summary>Privacy and local data</summary>
+    <p><strong>Live data.</strong> Your browser requests market data from CoinGecko and GeckoTerminal. GeckoTerminal receives the public pool addresses you look up. No SolScope account or API key is needed. Responses are cached temporarily in the open tab, not saved to browser storage.</p>
+    <p><strong>What you share.</strong> A live comparison link contains the two pool addresses, not the volumes or your notes. Only the fictional example can be shared as a saved replay or downloaded as offline HTML.</p>
+    <p><strong>What stays here.</strong> Saved pairs, notes, a pinned pool and retry settings are stored in this browser. A library backup includes your notes in plain text. Clearing SolScope data does not remove downloaded files or links already shared.</p>
+    <button id="clear-local" class="btn ghost" type="button">Clear SolScope data on this browser</button><p id="clear-local-status" role="status"></p>
+  </details>
+  <section class="ticker" hidden aria-label="Trending Solana pools snapshot">
+  <div class="ticker-label" id="trend-age">LOADING</div>
+  <div class="ticker-viewport" tabindex="0" role="region" aria-label="Scroll trending pools"><div class="ticker-track mono static" id="ticker" aria-live="off"><span class="ticker-item dim">connecting to geckoterminal...</span></div></div>
+</section>
+
+  <section class="stat-strip mono" id="stat-cards" tabindex="-1">
+    <div class="stat"><span class="stat-k">newest pools scanned</span><span class="stat-v" id="stat-pools">Loading…</span></div>
+    <div class="stat"><span class="stat-k">under $1K liquidity</span><span class="stat-v" id="stat-dead">Loading…</span></div>
+    <div class="stat"><span class="stat-k">median liq, fresh</span><span class="stat-v" id="stat-medliq">Loading…</span></div>
+    <div class="stat"><span class="stat-k">median age, trending</span><span class="stat-v" id="stat-winner-age">Loading…</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="panel-num">01</span><h2>shape of a fresh launch</h2></div>
+    <p class="panel-sub">Liquidity distribution across the most recently created token pools on Solana DEXes, right now. A cross-sectional snapshot, not a survival forecast.</p>
+    <div id="fresh-chart" class="chart"><div class="skeleton"></div></div>
+    <p class="src-note" id="src-fresh"></p>
+    <div class="source-brand"><a href="https://www.geckoterminal.com/">On-chain data provided by GeckoTerminal</a></div>
+    <div id="fresh-insight" class="insight"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="panel-num">02</span><h2>who is trending, by pool age</h2></div>
+    <p class="panel-sub">Age of the pools currently trending on Solana, measured from onchain pool creation time.</p>
+    <div id="survivor-chart" class="chart"><div class="skeleton"></div></div>
+    <p class="src-note" id="src-survivor"></p>
+    <div class="source-brand"><a href="https://www.geckoterminal.com/">On-chain data provided by GeckoTerminal</a></div>
+    <div id="survivor-insight" class="insight"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="panel-num">03</span><h2>distance from all-time high</h2></div>
+    <p class="panel-sub">How far the largest Solana-ecosystem tokens listed on CoinGecko currently trade from their all-time high.</p>
+    <div id="ath-chart" class="chart"><div class="skeleton"></div></div>
+    <p class="src-note" id="src-ath"></p>
+    <div class="source-brand"><a href="https://www.coingecko.com/en/api">Powered by CoinGecko</a></div>
+    <div id="ath-insight" class="insight"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="panel-num">04</span><h2>sector snapshot</h2></div>
+    <p class="panel-sub">24h market cap change for major crypto sectors, worldwide (not Solana-only). Market cap change reflects price movement; it is not a measure of net money inflows.</p>
+    <div id="narrative-chart" class="chart"><div class="skeleton"></div></div>
+    <p class="src-note" id="src-narrative"></p>
+    <div class="source-brand"><a href="https://www.coingecko.com/en/api">Powered by CoinGecko</a></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="panel-num">05</span><h2>trending pools right now</h2></div>
+    <p class="panel-sub">GeckoTerminal trending pools with 24h price move, liquidity and age. Use a pool button to add it to your comparison.</p>
+    <p id="market-pick-feedback" class="pick-feedback" role="status"></p><p id="market-scroll-hint" class="market-scroll-hint">Scroll the table horizontally for more columns.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Trending pool metrics" aria-describedby="market-scroll-hint"><table id="trending-table" class="mono">
+      <thead><tr><th>pool</th><th>dex</th><th>24h</th><th>liquidity</th><th>24h volume</th><th>age</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="src-note" id="src-trending"></p>
+    <div class="source-brand"><a href="https://www.geckoterminal.com/">On-chain data provided by GeckoTerminal</a></div>
+  </section>
+</main>
+
+<footer>
+  <div class="source-brand"><a href="https://www.coingecko.com/en/api">Powered by CoinGecko</a></div>
+  <div class="source-brand"><a href="https://www.geckoterminal.com/">On-chain data provided by GeckoTerminal</a></div>
+  <p>data by <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> and
+     <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener">GeckoTerminal</a> (CoinGecko onchain API), Solana network.
+     built for the Long Tail hackathon. not financial advice.</p>
+</footer>
+
+<script src="src/replay-core.js"></script>
+<script src="src/provider.js"></script>
+<script src="src/library.js"></script>
+<script src="app.js"></script>
+<script src="src/start.js"></script>
+</body>
+</html>
