@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project": "SolScope Launch Replay",
+  "decision_supported": "Compare first-hour gross USD traded across two Solana liquidity pools before choosing a reference pool; know when the evidence is incomplete.",
+  "modes": {
+    "live_compare": {
+      "input": "Two public Solana pool addresses",
+      "source": "GeckoTerminal, CoinGecko onchain API",
+      "output": "Minute-close comparison if both windows are complete; coverage and no first-hour verdict otherwise",
+      "provider_code": "src/provider.js",
+      "live_market_values_in_repository": false
+    },
+    "synthetic_replay": {
+      "input": "Original deterministic fictional values, no provider input",
+      "interactive_entry_query": "?replay=recorded",
+      "offline_html": "evidence/synthetic.html",
+      "network_required": false,
+      "expected_signed_margins_usd_cents": {"minute_15": 5850, "minute_60": -13785},
+      "expected_change_minutes": [17, 25, 37]
+    }
+  },
+  "method": {
+    "network": "solana",
+    "window": "60 complete one-minute bars for each pool, starting from its first full UTC minute",
+    "unit": "cumulative gross USD traded",
+    "difference": "rounded cumulative cents for A minus rounded cumulative cents for B",
+    "ties": "zero; not by itself a lead change",
+    "missing": "no fill and no first-hour verdict",
+    "code": "src/replay-core.js"
+  },
+  "verification": {
+    "offline_example_command": "node scripts/reproduce-example.cjs",
+    "suite_command": "node scripts/test.cjs",
+    "unit_tests": "tests/minute-replay.cjs",
+    "browser_test": "tests/browser-smoke.cjs",
+    "browser_live_api_handling": "fixtures, not external network",
+    "screenshots": ["screenshots/overview.png", "screenshots/minutes.png"]
+  },
+  "limits": ["Not an investment or risk verdict", "No intraminute inference", "No market-wide rate estimated", "Public API history availability can vary"]
+}
