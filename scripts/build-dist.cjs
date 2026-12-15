@@ -1,0 +1,4 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');const root=path.resolve(__dirname,'..'),dest=path.join(root,'dist');
+const files=['index.html','styles.css','nojs.css','app.js','src/start.js','src/library.js','src/provider.js','src/replay-core.js','evidence/synthetic.html','_headers'];
+fs.rmSync(dest,{recursive:true,force:true});const checksums={};for(const file of files){const out=path.join(dest,file), bytes=fs.readFileSync(path.join(root,file));fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,bytes);checksums[file]=crypto.createHash('sha256').update(bytes).digest('hex');}
+fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify({version:fs.readFileSync(path.join(root,'VERSION'),'utf8').split('\n')[0],sha256:checksums},null,2)+'\n');
