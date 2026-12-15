@@ -39,6 +39,8 @@ node scripts/test.cjs
 
 The test suite uses controlled fixtures instead of live provider calls. It checks the math, coverage, offline artifact, replay interaction at mobile width, and the separation between fictional sharing and live provider results. It doesn't establish current provider availability. `CHROME_BIN` can select a locally installed browser. The build uses an allowlist and records checksums in `dist/manifest.json`; serve only `dist/` (or the matching staged `docs/` for Pages), not the source tree.
 
+The live demo asks visitors to accept the [visitor terms and privacy notice](visitor-terms.html) before loading provider data. The standalone fictional replay does not make provider calls.
+
 ## How CoinGecko API is used
 
 [GeckoTerminal](https://www.geckoterminal.com/), CoinGecko's onchain API, supplies pool identities, creation times, and one-minute USD OHLCV used for the core live comparison. It also supplies new and trending pools. The [CoinGecko API](https://www.coingecko.com/en/api) supplies market categories, Solana-ecosystem market data, and the SOL quote. [`src/provider.js`](src/provider.js) contains the fetch and cache logic. The app labels the source next to results. Live provider responses are not shipped in the source or exported through the replay; the browser's in-memory cache expires after ten minutes.

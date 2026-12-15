@@ -3,12 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.geckoterminal.com https://api.coingecko.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b1115'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%2353e3b4'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%2391cef6'/%3E%3C/svg%3E">
   <title>SolScope - Solana Token-Launch Landscape Snapshot</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<section class="panel console" id="visitor-gate" aria-labelledby="visitor-title">
+  <p class="finding-label">FIRST-HOUR POOL COMPARISON</p>
+  <h1 id="visitor-title">Before using live Compare</h1>
+  <p>Your browser sends requests to CoinGecko and GeckoTerminal, including the public pool addresses you look up. No account or API key is needed.</p>
+  <p><a href="visitor-terms.html">Read the visitor terms and privacy notice</a>.</p>
+  <p>By choosing "Agree and open Compare", you accept the visitor terms. You can use the offline example without opening the live tools.</p>
+  <div class="desk-actions"><button id="agree-live" class="btn primary" type="button" disabled>Agree and open Compare</button><a class="btn ghost" href="evidence/synthetic.html">Open fictional replay</a></div>
+</section>
+<div id="live-app" hidden>
 <a class="skip-link" href="#main-title">Skip to analysis</a>
   <noscript><link rel="stylesheet" href="nojs.css"><p class="noscript-note">Live comparisons require JavaScript. You can <a href="evidence/synthetic.html">open the standalone synthetic replay</a> without it.</p></noscript>
 
@@ -134,12 +144,14 @@
 </main>
 
 <footer>
+  <p><a href="visitor-terms.html">Visitor terms and privacy notice</a> · <button id="leave-live" class="btn ghost" type="button">Leave live demo</button></p>
   <div class="source-brand"><a href="https://www.coingecko.com/en/api">Powered by CoinGecko</a></div>
   <div class="source-brand"><a href="https://www.geckoterminal.com/">On-chain data provided by GeckoTerminal</a></div>
   <p>data by <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> and
      <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener">GeckoTerminal</a> (CoinGecko onchain API), Solana network.
      built for the Long Tail hackathon. not financial advice.</p>
 </footer>
+</div>
 
 <script src="src/replay-core.js"></script>
 <script src="src/provider.js"></script>
